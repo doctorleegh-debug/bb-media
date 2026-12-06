@@ -1,0 +1,26 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #ebe3d8; }
+canvas { display: block; }
+:root { --cocoa: #2A1D1A; --blush: #E9918E; --ivory: #F7F0E8; --cream: #fbf6ee; }
+/* 자막 레이어: 1080x1920 프레임 좌표. 캔버스(harness가 ?size 프레임을 창에 맞춰 중앙 배치)와 같은 상자에 맞춘다 */
+#ov { position: fixed; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: 50% 50%; pointer-events: none; z-index: 5; perspective: 1600px; }
+.card { position: absolute; left: 90px; right: 90px; top: 210px; padding: 38px 54px 44px; background: var(--cream);
+  border-radius: 10px; box-shadow: 0 2px 0 #c9b8a6, 0 14px 30px rgba(90, 50, 30, .22), inset 0 0 0 1px rgba(120, 80, 60, .12);
+  transform-origin: 50% 0; opacity: 0; text-align: center; color: var(--cocoa);
+  background-image: radial-gradient(rgba(150,110,80,.06) 1px, transparent 1.2px); background-size: 7px 7px; }
+.card .label { font: 600 26px Montserrat, sans-serif; letter-spacing: .42em; text-indent: .42em; color: var(--blush); text-transform: uppercase; }
+.card .big { font: 400 italic 92px/1.02 'Cormorant Garamond', serif; margin-top: 14px; color: var(--cocoa); }
+.card .ko { font: 500 40px/1.42 Pretendard, 'Apple SD Gothic Neo', sans-serif; letter-spacing: -.01em; margin-top: 18px; color: #4a3530; }
+.card .rule { width: 90px; height: 2px; background: var(--blush); margin: 22px auto 0; }
+.card.title .big { font-size: 104px; }
+.card.title .label { font-size: 28px; }
+#end { position: absolute; left: 70px; right: 70px; top: 1010px; height: 560px; background: var(--cream); border-radius: 12px;
+  box-shadow: 0 3px 0 #c9b8a6, 0 18px 40px rgba(90, 50, 30, .28), inset 0 0 0 1px rgba(120, 80, 60, .12);
+  transform-origin: 50% 100%; opacity: 0; text-align: center; color: var(--cocoa);
+  background-image: radial-gradient(rgba(150,110,80,.06) 1px, transparent 1.2px); background-size: 7px 7px; }
+#end .mark { width: 150px; margin-top: 46px; }
+#end .word { width: 640px; margin-top: 30px; }
+#end .kname { font: 600 50px Pretendard, sans-serif; letter-spacing: .3em; text-indent: .3em; margin-top: 30px; }
+#end .loc { font: 400 32px Pretendard, sans-serif; color: #5a4640; margin-top: 18px; }
+#end .tel { font: 600 36px Montserrat, sans-serif; letter-spacing: .22em; text-indent: .22em; color: var(--blush); margin-top: 14px; }
+#end .hours { font: 400 27px Pretendard, sans-serif; color: #7a645c; margin-top: 12px; }
+#end .item { opacity: 0; }

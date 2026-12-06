@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뷰티블라썸 팝업북 소개 30s (9:16)</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Montserrat:wght@500;600&display=block" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="./overlay.css" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./papercraft/" } }</script>
+</head>
+<body>
+<!-- 3D 종이 세계(scene.js, xikhar/papercraft harness) 위에 HTML 자막·엔드카드(overlay.js)를 얹는다.
+     ?size=1080x1920 은 정확히 그 프레임으로 렌더. ?t=12.5 는 그 시각의 정지 화면. 캡처 훅: window.__papercraft -->
+<div id="ov"></div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
