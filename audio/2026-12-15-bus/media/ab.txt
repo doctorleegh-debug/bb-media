@@ -1,0 +1,23 @@
+﻿뷰티블라썸의원  |  버스광고 시안
+2026. 12. 15.
+
+A안은 밝은 여성 목소리, B안은 차분한 여성 목소리입니다.
+각 안은 한국어와 영어에 같은 여성 합성 음성을 사용했습니다.
+배경음악과 효과음은 넣지 않았습니다.
+
+한국어
+메디컬 스킨케어, 리프팅, 보톡스 시술은 뷰티블라썸의원, 합정역 3번 출구에 있습니다.
+
+English
+For medical skincare, lifting, and Botox, visit Beauty Blossom Clinic at Hapjeong Station, Exit 3.
+
+파일 안내
+한영 통합본은 한국어 다음에 영어가 나오며 재생 시간은 15초입니다.
+WAV는 48 kHz, 16비트 PCM, 모노입니다. MP3는 미리듣기용입니다.
+언어별 WAV는 각각 따로 사용할 수 있습니다.
+
+음성 안내
+Supertonic 3로 생성한 AI 여성 음성입니다. 실제 성우 녹음은 포함되지 않았습니다.
+외부 사용 시 AI 생성 음성임을 명확히 표시하는 조건을 확인해 주세요.
+모델 사용 조건은 OpenRAIL-M 부록 A(e)에서 확인할 수 있습니다.
+https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE
