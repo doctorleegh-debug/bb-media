@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>뷰티블라썸의원 버스내부 광고 최종 1안 (표준 약도 반영)</title>
+<title>뷰티블라썸의원 버스내부 광고 한+영 조합 심의대응 3시안</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 <style>
   :root {
@@ -25,13 +25,13 @@
     color: var(--ink);
     line-height: 1.5;
   }
-  .wrap { max-width: 1360px; margin: 0 auto; padding: 28px 20px 80px; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 28px 20px 80px; }
   header.hero {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 18px;
     padding: 26px 28px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
   .eyebrow {
     display: inline-block;
@@ -46,59 +46,81 @@
   }
   h1 { margin: 0 0 8px; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
   .hero-sub { margin: 0; color: var(--ink-sub); font-size: 14px; }
-  .rev-banner {
+  .law-banner {
     margin-top: 14px;
-    padding: 12px 14px;
+    padding: 13px 16px;
     background: var(--surface-soft);
     border: 1px solid var(--line);
     border-radius: 10px;
     font-size: 13px;
   }
-  .rev-banner strong { color: var(--accent-dark); }
+  .law-banner strong { color: var(--accent-dark); }
 
-  .map-proof {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 20px;
+  .section-title { font-size: 17px; font-weight: 800; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .style-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    align-items: center;
+    margin-bottom: 22px;
   }
-  @media (max-width: 960px) { .map-proof { grid-template-columns: 1fr; } }
-  .map-proof h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
-  .map-proof p { margin: 0 0 10px; font-size: 13px; color: var(--ink-sub); }
-  .map-thumb {
-    background: #F4EFF1;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 8px;
-    cursor: zoom-in;
-  }
-  .map-thumb img { width: 100%; height: auto; display: block; border-radius: 6px; }
-  .map-cap { font-size: 12px; font-weight: 700; color: var(--ink-sub); margin-top: 6px; text-align: center; }
-
-  .bulk-bar {
+  @media (max-width: 980px) { .style-grid { grid-template-columns: 1fr; } }
+  .style-card {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+  }
+  .style-card.selected { border-color: var(--accent); box-shadow: 0 8px 22px rgba(28, 22, 24, 0.08); }
+  .style-card-head {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    background: #FFFFFF;
   }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .style-card.selected .style-card-head { background: var(--accent-tint); }
+  .style-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 15.5px;
+    user-select: none;
+  }
+  .style-check-label input { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; }
+  .style-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    background: var(--surface-soft);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .style-thumb {
+    background: #F4EFF1;
+    padding: 12px;
+    aspect-ratio: 1030 / 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+  }
+  .style-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+  .style-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .style-subtitle { font-size: 14.5px; font-weight: 800; margin: 0; }
+  .style-desc { font-size: 12.8px; color: var(--ink-sub); margin: 0; flex: 1; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   button, a.btn {
     font-family: inherit;
     font-size: 12.5px;
     font-weight: 700;
     border-radius: 8px;
-    padding: 8px 12px;
+    padding: 8px 11px;
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
@@ -111,6 +133,19 @@
   button:hover, a.btn:hover { background: var(--surface-soft); border-color: #CBBAC0; }
   button.primary, a.btn.primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
   button.primary:hover, a.btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+  .kr-base-strip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
   .toolbar {
     position: sticky;
@@ -150,79 +185,71 @@
     border-radius: 999px;
   }
 
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-  @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 680px) { .cards-grid { grid-template-columns: 1fr; } }
-
-  .ad-card {
+  .size-block {
     background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .size-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .size-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .size-meta { font-size: 12.5px; color: var(--ink-sub); font-weight: 600; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 980px) { .cards-grid { grid-template-columns: 1fr; } }
+  .ad-card {
     border: 1.5px solid var(--line);
-    border-radius: 14px;
+    border-radius: 12px;
+    background: #FFFFFF;
     overflow: hidden;
     display: flex;
     flex-direction: column;
   }
   .ad-card.checked { border-color: var(--accent); box-shadow: 0 6px 18px rgba(28, 22, 24, 0.08); }
   .ad-card-top {
-    padding: 11px 14px;
-    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    border-bottom: 1px solid var(--line);
     background: #FCF9FA;
   }
   .ad-card.checked .ad-card-top { background: var(--accent-tint); }
   .ad-check {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 14px;
+    gap: 7px;
+    font-size: 13.5px;
     font-weight: 800;
     cursor: pointer;
     user-select: none;
   }
   .ad-check input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
-  .lang-tag {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--surface-soft);
-    color: var(--ink-sub);
-  }
   .preview-box {
-    padding: 14px;
+    padding: 12px;
     background: #F4EFF1;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 250px;
+    min-height: 240px;
     max-height: 360px;
     cursor: zoom-in;
   }
-  .preview-box img {
-    max-width: 100%;
-    max-height: 332px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: 6px;
-    display: block;
-  }
-  .ad-foot {
-    padding: 12px 14px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  .preview-box img { max-width: 100%; max-height: 336px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block; }
+  .ad-foot { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
   .dim-line { font-size: 12px; color: var(--ink-sub); font-weight: 600; }
   .dl-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .dl-row a { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12px; white-space: nowrap; }
+  .dl-row a { flex: 1; justify-content: center; padding: 6px 8px; font-size: 12px; white-space: nowrap; }
 
   .modal {
     position: fixed;
@@ -235,33 +262,9 @@
     padding: 20px;
   }
   .modal.open { display: flex; }
-  .modal-inner {
-    background: #FFFFFF;
-    border-radius: 14px;
-    max-width: 94vw;
-    max-height: 92vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .modal-bar {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-  .modal-body {
-    padding: 14px;
-    background: #231E20;
-    overflow: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+  .modal-inner { background: #FFFFFF; border-radius: 14px; max-width: 94vw; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-bar { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13.5px; font-weight: 700; }
+  .modal-body { padding: 14px; background: #231E20; overflow: auto; display: flex; justify-content: center; align-items: center; }
   .modal-body img { max-width: 88vw; max-height: 78vh; width: auto; height: auto; display: block; }
   .toast {
     position: fixed;
@@ -283,60 +286,47 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="eyebrow">뷰티블라썸의원 | 의료광고 심의용 최종 1안 단독 확정</span>
-    <h1>버스내부 광고 최종 1안 (표준 합정역 약도 통일)</h1>
-    <p class="hero-sub">이사님 피드백을 반영해 스타일 1 단독으로 정리하고, 실제 합정역 3번출구(양화로 66 메디원메디컬빌딩) 기준 표준 약도를 추출·고정해 11개 버스 규격(한·영 22종) 전체에 동일하게 적용했습니다.</p>
-    <div class="rev-banner">
-      <strong>최종 반영 완료:</strong>
-      ① 스타일 1 단독 노출(타 시안 정리) ·
-      ② 대표원장님 원본 스튜디오 실사 사진 정밀 합성(그림화풍 완전 제거) ·
-      ③ 실제 네이버지도(양화로 대로변 · 2호선 녹색 노선 · 3번출구 바로 앞 인접 코너건물 · 화살표 제거) 표준 약도 11규격 전체 통일 ·
-      ④ 1:1 맞춤 피부진료 / 메디원메디컬빌딩 / 합정역(ㅂ) / 6·8층 / 하단 심의필·부작용 안내바 100% 반영 ·
-      ⑤ 모든 개별/ZIP 다운로드는 원본 픽셀 해상도 100% 유지
+    <span class="eyebrow">뷰티블라썸의원 | 의료법 제56조 제2항 제12호 심의대응</span>
+    <h1>버스내부 광고 한+영 조합 3시안 비교 · 선택 보드</h1>
+    <p class="hero-sub">외국인환자 유치 국내광고 금지(의료법 제56조 제2항 제12호) 심의 리스크가 있는 순수 영문 버전을 제외하고, 국내 환자 대상 한국어 광고 구조에 영문 병원명·대로변 약도만 조합한 3가지 시안을 11개 버스 규격(각 11종)으로 제작했습니다.</p>
+    <div class="law-banner">
+      <strong>심의 안전장치 100% 반영:</strong>
+      ① <strong>Dermatology 완전 삭제</strong>(전문의병원 오인 차단 · 국문 '진료과목 피부과' 1/2 미만 유지) ·
+      ② <strong>+82 국가번호 및 영문 본문 배지 전면 제거</strong>(국내 전화 02-336-7511 · 한글 진료배지 3종 · 한글 주소·심의바) ·
+      ③ <strong>실사 원장님 스튜디오 사진 + 네이버지도 양화로 대로변(3번출구 인접) 표준 약도</strong> 전 규격 통일 ·
+      ④ 모든 개별/ZIP 다운로드 원본 픽셀 100% 유지
     </div>
   </header>
 
-  <section class="map-proof">
-    <div>
-      <h2>11개 규격 전체 통일 적용 표준 약도</h2>
-      <p>실제 네이버지도(서울 마포구 양화로 66)와 동일하게 양화로 대로변(2호선 녹색 선로)·1~4번 출구 배치 및 3번출구 바로 옆 대로변 코너 건물(화살표·이면도로 없이 즉시 인접)을 반영한 단일 표준 약도를 모든 한국어·영문 시안에 동일하게 적용했습니다.</p>
-      <div class="btn-row">
-        <a class="btn" href="files/sheets/final_overview_KR.png?v=s1_naver_daero_v4" target="_blank">한국어 11종 한눈에보기</a>
-        <a class="btn" href="files/sheets/final_overview_EN.png?v=s1_naver_daero_v4" target="_blank">영문 11종 한눈에보기</a>
-      </div>
-    </div>
-    <div class="map-thumb" data-zoom="files/sheets/standard_map_KR.png?v=s1_naver_daero_v4" data-title="표준 합정역 3번출구 약도 (한국어)" data-dl="표준약도_합정역3번출구_KR.png">
-      <img src="files/sheets/standard_map_KR.png?v=s1_naver_daero_v4" alt="표준 합정역 3번출구 약도 한국어" />
-      <div class="map-cap">표준 약도 마스터 (KR)</div>
-    </div>
-    <div class="map-thumb" data-zoom="files/sheets/standard_map_EN.png?v=s1_naver_daero_v4" data-title="표준 합정역 3번출구 약도 (영문)" data-dl="표준약도_합정역3번출구_EN.png">
-      <img src="files/sheets/standard_map_EN.png?v=s1_naver_daero_v4" alt="표준 합정역 3번출구 약도 영문" />
-      <div class="map-cap">표준 약도 마스터 (EN)</div>
-    </div>
-  </section>
-
-  <section class="bulk-bar">
-    <div class="btn-row">
-      <button type="button" class="primary" id="dlKr2x">한국어 11종 원본 ZIP (2x)</button>
-      <button type="button" class="primary" id="dlEn2x">영문 11종 원본 ZIP (2x)</button>
-      <button type="button" id="dlAll2x">한·영 전체 22종 원본 ZIP (2x)</button>
-      <button type="button" id="dlAll1x">한·영 22종 1:1 정사이즈 ZIP</button>
-    </div>
+  <div class="section-title">
+    <span>1. 한+영 조합 3시안 선택 (원하시는 시안 체크박스를 선택해 주세요)</span>
     <span id="zipStatus" style="font-size:13px;color:var(--accent-dark);font-weight:700;"></span>
+  </div>
+  <section class="style-grid" id="conceptSelectorGrid"></section>
+
+  <section class="kr-base-strip">
+    <div>
+      <strong>참고 · 한국어 전용 최종 1안 (11규격)</strong>
+      <span style="font-size:13px;color:var(--ink-sub);margin-left:8px;">실사 원장님 · 네이버지도 양화로 대로변 약도 반영 순수 국문 버전</span>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="dlKrBase2x">국문 전용 11종 ZIP (2x)</button>
+      <a class="btn" href="files/sheets/overview_kr.png?v=hyb3_compliant_v1" target="_blank">국문 11종 시트 보기</a>
+    </div>
   </section>
 
   <div class="toolbar">
-    <div class="filter-group" id="langTabs"></div>
+    <div class="filter-group" id="conceptTabs"></div>
     <div class="filter-group" id="catTabs"></div>
     <div class="btn-row">
-      <span class="sel-pill" id="selCountPill">체크한 시안 0개</span>
-      <button type="button" id="copySelBtn">체크 목록 복사</button>
-      <button type="button" class="primary" id="dlSelZipBtn">체크 시안 원본 ZIP (2x)</button>
+      <span class="sel-pill" id="selCountPill">선택 시안 0 | 개별 규격 0</span>
+      <button type="button" id="copySelBtn">선택 결과 복사</button>
+      <button type="button" class="primary" id="dlSelZipBtn">선택 항목 원본 ZIP (2x)</button>
       <button type="button" id="clearSelBtn">초기화</button>
     </div>
   </div>
 
-  <main class="cards-grid" id="cardsGrid"></main>
+  <main id="comparisonRoot"></main>
 </div>
 
 <div class="modal" id="imgModal" role="dialog" aria-modal="true">
@@ -344,33 +334,40 @@
     <div class="modal-bar">
       <span id="modalTitle">미리보기</span>
       <div class="btn-row">
-        <a class="btn primary" id="modalDl2x" download>원본 PNG 저장</a>
+        <a class="btn primary" id="modalDl2x" download>2x 원본 PNG 저장</a>
         <button type="button" id="modalClose">닫기</button>
       </div>
     </div>
-    <div class="modal-body"><img id="modalImg" src="files/final/png_2x/kr/il-1_1030x600_FINAL_KR_2x.png?v=s1_naver_daero_v4" alt="확대 미리보기" /></div>
+    <div class="modal-body"><img id="modalImg" src="files/hb/png_2x/il-1_1030x600_HB_2x.png?v=hyb3_compliant_v1" alt="확대 미리보기" /></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-const ITEMS = [{"id": "격-1_KR", "code": "격-1", "cat": "격벽", "w": 520, "h": 440, "w2": 1040, "h2": 880, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/gyeok-1_520x440_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/gyeok-1_520x440_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/gyeok-1_520x440_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "격-1_격벽_520x440_최종1안_KR_1040x880px.png", "dl1xName": "격-1_격벽_520x440_최종1안_KR_520x440px.png", "dlSvgName": "격-1_격벽_520x440_최종1안_KR_520x440mm.svg"}, {"id": "격-1_EN", "code": "격-1", "cat": "격벽", "w": 520, "h": 440, "w2": 1040, "h2": 880, "lang": "EN", "png2xUrl": "files/final/png_2x/en/gyeok-1_520x440_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/gyeok-1_520x440_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/gyeok-1_520x440_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "격-1_격벽_520x440_최종1안_EN_1040x880px.png", "dl1xName": "격-1_격벽_520x440_최종1안_EN_520x440px.png", "dlSvgName": "격-1_격벽_520x440_최종1안_EN_520x440mm.svg"}, {"id": "격-2_KR", "code": "격-2", "cat": "격벽", "w": 480, "h": 550, "w2": 960, "h2": 1100, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/gyeok-2_480x550_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/gyeok-2_480x550_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/gyeok-2_480x550_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "격-2_격벽_480x550_최종1안_KR_960x1100px.png", "dl1xName": "격-2_격벽_480x550_최종1안_KR_480x550px.png", "dlSvgName": "격-2_격벽_480x550_최종1안_KR_480x550mm.svg"}, {"id": "격-2_EN", "code": "격-2", "cat": "격벽", "w": 480, "h": 550, "w2": 960, "h2": 1100, "lang": "EN", "png2xUrl": "files/final/png_2x/en/gyeok-2_480x550_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/gyeok-2_480x550_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/gyeok-2_480x550_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "격-2_격벽_480x550_최종1안_EN_960x1100px.png", "dl1xName": "격-2_격벽_480x550_최종1안_EN_480x550px.png", "dlSvgName": "격-2_격벽_480x550_최종1안_EN_480x550mm.svg"}, {"id": "격-3_KR", "code": "격-3", "cat": "격벽", "w": 380, "h": 470, "w2": 760, "h2": 940, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/gyeok-3_380x470_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/gyeok-3_380x470_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/gyeok-3_380x470_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "격-3_격벽_380x470_최종1안_KR_760x940px.png", "dl1xName": "격-3_격벽_380x470_최종1안_KR_380x470px.png", "dlSvgName": "격-3_격벽_380x470_최종1안_KR_380x470mm.svg"}, {"id": "격-3_EN", "code": "격-3", "cat": "격벽", "w": 380, "h": 470, "w2": 760, "h2": 940, "lang": "EN", "png2xUrl": "files/final/png_2x/en/gyeok-3_380x470_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/gyeok-3_380x470_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/gyeok-3_380x470_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "격-3_격벽_380x470_최종1안_EN_760x940px.png", "dl1xName": "격-3_격벽_380x470_최종1안_EN_380x470px.png", "dlSvgName": "격-3_격벽_380x470_최종1안_EN_380x470mm.svg"}, {"id": "격-4_KR", "code": "격-4", "cat": "격벽", "w": 400, "h": 570, "w2": 800, "h2": 1140, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/gyeok-4_400x570_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/gyeok-4_400x570_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/gyeok-4_400x570_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "격-4_격벽_400x570_최종1안_KR_800x1140px.png", "dl1xName": "격-4_격벽_400x570_최종1안_KR_400x570px.png", "dlSvgName": "격-4_격벽_400x570_최종1안_KR_400x570mm.svg"}, {"id": "격-4_EN", "code": "격-4", "cat": "격벽", "w": 400, "h": 570, "w2": 800, "h2": 1140, "lang": "EN", "png2xUrl": "files/final/png_2x/en/gyeok-4_400x570_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/gyeok-4_400x570_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/gyeok-4_400x570_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "격-4_격벽_400x570_최종1안_EN_800x1140px.png", "dl1xName": "격-4_격벽_400x570_최종1안_EN_400x570px.png", "dlSvgName": "격-4_격벽_400x570_최종1안_EN_400x570mm.svg"}, {"id": "일-1_KR", "code": "일-1", "cat": "일반", "w": 1030, "h": 600, "w2": 2060, "h2": 1200, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/il-1_1030x600_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/il-1_1030x600_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/il-1_1030x600_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "일-1_일반_1030x600_최종1안_KR_2060x1200px.png", "dl1xName": "일-1_일반_1030x600_최종1안_KR_1030x600px.png", "dlSvgName": "일-1_일반_1030x600_최종1안_KR_1030x600mm.svg"}, {"id": "일-1_EN", "code": "일-1", "cat": "일반", "w": 1030, "h": 600, "w2": 2060, "h2": 1200, "lang": "EN", "png2xUrl": "files/final/png_2x/en/il-1_1030x600_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/il-1_1030x600_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/il-1_1030x600_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "일-1_일반_1030x600_최종1안_EN_2060x1200px.png", "dl1xName": "일-1_일반_1030x600_최종1안_EN_1030x600px.png", "dlSvgName": "일-1_일반_1030x600_최종1안_EN_1030x600mm.svg"}, {"id": "일-2_KR", "code": "일-2", "cat": "일반", "w": 640, "h": 530, "w2": 1280, "h2": 1060, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/il-2_640x530_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/il-2_640x530_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/il-2_640x530_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "일-2_일반_640x530_최종1안_KR_1280x1060px.png", "dl1xName": "일-2_일반_640x530_최종1안_KR_640x530px.png", "dlSvgName": "일-2_일반_640x530_최종1안_KR_640x530mm.svg"}, {"id": "일-2_EN", "code": "일-2", "cat": "일반", "w": 640, "h": 530, "w2": 1280, "h2": 1060, "lang": "EN", "png2xUrl": "files/final/png_2x/en/il-2_640x530_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/il-2_640x530_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/il-2_640x530_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "일-2_일반_640x530_최종1안_EN_1280x1060px.png", "dl1xName": "일-2_일반_640x530_최종1안_EN_640x530px.png", "dlSvgName": "일-2_일반_640x530_최종1안_EN_640x530mm.svg"}, {"id": "저-1_KR", "code": "저-1", "cat": "저상버스", "w": 540, "h": 750, "w2": 1080, "h2": 1500, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/jeo-1_540x750_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/jeo-1_540x750_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/jeo-1_540x750_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "저-1_저상버스_540x750_최종1안_KR_1080x1500px.png", "dl1xName": "저-1_저상버스_540x750_최종1안_KR_540x750px.png", "dlSvgName": "저-1_저상버스_540x750_최종1안_KR_540x750mm.svg"}, {"id": "저-1_EN", "code": "저-1", "cat": "저상버스", "w": 540, "h": 750, "w2": 1080, "h2": 1500, "lang": "EN", "png2xUrl": "files/final/png_2x/en/jeo-1_540x750_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/jeo-1_540x750_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/jeo-1_540x750_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "저-1_저상버스_540x750_최종1안_EN_1080x1500px.png", "dl1xName": "저-1_저상버스_540x750_최종1안_EN_540x750px.png", "dlSvgName": "저-1_저상버스_540x750_최종1안_EN_540x750mm.svg"}, {"id": "저-2_KR", "code": "저-2", "cat": "저상버스", "w": 470, "h": 750, "w2": 940, "h2": 1500, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/jeo-2_470x750_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/jeo-2_470x750_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/jeo-2_470x750_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "저-2_저상버스_470x750_최종1안_KR_940x1500px.png", "dl1xName": "저-2_저상버스_470x750_최종1안_KR_470x750px.png", "dlSvgName": "저-2_저상버스_470x750_최종1안_KR_470x750mm.svg"}, {"id": "저-2_EN", "code": "저-2", "cat": "저상버스", "w": 470, "h": 750, "w2": 940, "h2": 1500, "lang": "EN", "png2xUrl": "files/final/png_2x/en/jeo-2_470x750_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/jeo-2_470x750_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/jeo-2_470x750_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "저-2_저상버스_470x750_최종1안_EN_940x1500px.png", "dl1xName": "저-2_저상버스_470x750_최종1안_EN_470x750px.png", "dlSvgName": "저-2_저상버스_470x750_최종1안_EN_470x750mm.svg"}, {"id": "저-3_KR", "code": "저-3", "cat": "저상버스", "w": 370, "h": 750, "w2": 740, "h2": 1500, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/jeo-3_370x750_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/jeo-3_370x750_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/jeo-3_370x750_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "저-3_저상버스_370x750_최종1안_KR_740x1500px.png", "dl1xName": "저-3_저상버스_370x750_최종1안_KR_370x750px.png", "dlSvgName": "저-3_저상버스_370x750_최종1안_KR_370x750mm.svg"}, {"id": "저-3_EN", "code": "저-3", "cat": "저상버스", "w": 370, "h": 750, "w2": 740, "h2": 1500, "lang": "EN", "png2xUrl": "files/final/png_2x/en/jeo-3_370x750_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/jeo-3_370x750_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/jeo-3_370x750_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "저-3_저상버스_370x750_최종1안_EN_740x1500px.png", "dl1xName": "저-3_저상버스_370x750_최종1안_EN_370x750px.png", "dlSvgName": "저-3_저상버스_370x750_최종1안_EN_370x750mm.svg"}, {"id": "저-4_KR", "code": "저-4", "cat": "저상버스", "w": 550, "h": 500, "w2": 1100, "h2": 1000, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/jeo-4_550x500_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/jeo-4_550x500_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/jeo-4_550x500_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "저-4_저상버스_550x500_최종1안_KR_1100x1000px.png", "dl1xName": "저-4_저상버스_550x500_최종1안_KR_550x500px.png", "dlSvgName": "저-4_저상버스_550x500_최종1안_KR_550x500mm.svg"}, {"id": "저-4_EN", "code": "저-4", "cat": "저상버스", "w": 550, "h": 500, "w2": 1100, "h2": 1000, "lang": "EN", "png2xUrl": "files/final/png_2x/en/jeo-4_550x500_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/jeo-4_550x500_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/jeo-4_550x500_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "저-4_저상버스_550x500_최종1안_EN_1100x1000px.png", "dl1xName": "저-4_저상버스_550x500_최종1안_EN_550x500px.png", "dlSvgName": "저-4_저상버스_550x500_최종1안_EN_550x500mm.svg"}, {"id": "저-5_KR", "code": "저-5", "cat": "저상버스", "w": 480, "h": 450, "w2": 960, "h2": 900, "lang": "KR", "png2xUrl": "files/final/png_2x/kr/jeo-5_480x450_FINAL_KR_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/kr/jeo-5_480x450_FINAL_KR_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/kr/jeo-5_480x450_FINAL_KR.svg?v=s1_naver_daero_v4", "dl2xName": "저-5_저상버스_480x450_최종1안_KR_960x900px.png", "dl1xName": "저-5_저상버스_480x450_최종1안_KR_480x450px.png", "dlSvgName": "저-5_저상버스_480x450_최종1안_KR_480x450mm.svg"}, {"id": "저-5_EN", "code": "저-5", "cat": "저상버스", "w": 480, "h": 450, "w2": 960, "h2": 900, "lang": "EN", "png2xUrl": "files/final/png_2x/en/jeo-5_480x450_FINAL_EN_2x.png?v=s1_naver_daero_v4", "png1xUrl": "files/final/png_1x/en/jeo-5_480x450_FINAL_EN_1x.png?v=s1_naver_daero_v4", "svgUrl": "files/final/svg/en/jeo-5_480x450_FINAL_EN.svg?v=s1_naver_daero_v4", "dl2xName": "저-5_저상버스_480x450_최종1안_EN_960x900px.png", "dl1xName": "저-5_저상버스_480x450_최종1안_EN_480x450px.png", "dlSvgName": "저-5_저상버스_480x450_최종1안_EN_480x450mm.svg"}];
-const LS_KEY = "bb_bus_s1_stdmap_checked_v1";
-let checkedSet = new Set(JSON.parse(localStorage.getItem(LS_KEY) || "[]"));
-let activeLang = "KR";
+const CONCEPTS = [{"key": "HA", "isHybrid": true, "title": "한+영 시안 A", "subtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "desc": "국문 '뷰티블라썸의원' 메인 아래 영문 'BEAUTY BLOSSOM CLINIC' 병기 + 한·영 병기 대로변 약도 (Dermatology·+82 제외, 본문 100% 한글)", "heroUrl": "files/ha/png_2x/il-1_1030x600_HA_2x.png?v=hyb3_compliant_v1", "sheetUrl": "files/sheets/overview_ha.png?v=hyb3_compliant_v1"}, {"key": "HB", "isHybrid": true, "title": "한+영 시안 B", "subtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "desc": "병원명('Beauty Blossom Clinic')과 대로변 약도만 영문 표기, '진료과목 피부과'·3단 배지·원장님·02-336-7511·주소는 100% 한글 (Dermatology 제외)", "heroUrl": "files/hb/png_2x/il-1_1030x600_HB_2x.png?v=hyb3_compliant_v1", "sheetUrl": "files/sheets/overview_hb.png?v=hyb3_compliant_v1"}, {"key": "HC", "isHybrid": true, "title": "한+영 시안 C", "subtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "desc": "세리프 영문 워드마크 + 국문 '뷰티블라썸의원 | 진료과목 피부과' 소표기 + 화이트·로즈 체크 아웃라인 배지 + 영문 대로변 약도", "heroUrl": "files/hc/png_2x/il-1_1030x600_HC_2x.png?v=hyb3_compliant_v1", "sheetUrl": "files/sheets/overview_hc.png?v=hyb3_compliant_v1"}, {"key": "KR", "isHybrid": false, "title": "국문 전용 기본안", "subtitle": "100% 한국어 최종 1안 (기준안)", "desc": "실사 원장님 사진 + 네이버지도 양화로 대로변 표준 약도가 적용된 100% 한국어 최종 1안 11규격", "heroUrl": "files/kr/png_2x/il-1_1030x600_KR_2x.png?v=hyb3_compliant_v1", "sheetUrl": "files/sheets/overview_kr.png?v=hyb3_compliant_v1"}];
+const SIZES = [{"code": "격-1", "slug": "gyeok-1", "cat": "격벽", "w": 520, "h": 440, "ar": "5x4"}, {"code": "격-2", "slug": "gyeok-2", "cat": "격벽", "w": 480, "h": 550, "ar": "3x4"}, {"code": "격-3", "slug": "gyeok-3", "cat": "격벽", "w": 380, "h": 470, "ar": "3x4"}, {"code": "격-4", "slug": "gyeok-4", "cat": "격벽", "w": 400, "h": 570, "ar": "3x4"}, {"code": "일-1", "slug": "il-1", "cat": "일반", "w": 1030, "h": 600, "ar": "16x9"}, {"code": "일-2", "slug": "il-2", "cat": "일반", "w": 640, "h": 530, "ar": "5x4"}, {"code": "저-1", "slug": "jeo-1", "cat": "저상버스", "w": 540, "h": 750, "ar": "3x4"}, {"code": "저-2", "slug": "jeo-2", "cat": "저상버스", "w": 470, "h": 750, "ar": "2x3"}, {"code": "저-3", "slug": "jeo-3", "cat": "저상버스", "w": 370, "h": 750, "ar": "9x16"}, {"code": "저-4", "slug": "jeo-4", "cat": "저상버스", "w": 550, "h": 500, "ar": "1x1"}, {"code": "저-5", "slug": "jeo-5", "cat": "저상버스", "w": 480, "h": 450, "ar": "1x1"}];
+const ITEMS = [{"id": "격-1_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "격-1", "cat": "격벽", "w": 520, "h": 440, "w2": 1040, "h2": 880, "png2xUrl": "files/ha/png_2x/gyeok-1_520x440_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/gyeok-1_520x440_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/gyeok-1_520x440_HA.svg?v=hyb3_compliant_v1", "dl2xName": "격-1_격벽_520x440_한영조합_A안_1040x880px.png", "dl1xName": "격-1_격벽_520x440_한영조합_A안_520x440px.png", "dlSvgName": "격-1_격벽_520x440_한영조합_A안_520x440mm.svg"}, {"id": "격-2_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "격-2", "cat": "격벽", "w": 480, "h": 550, "w2": 960, "h2": 1100, "png2xUrl": "files/ha/png_2x/gyeok-2_480x550_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/gyeok-2_480x550_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/gyeok-2_480x550_HA.svg?v=hyb3_compliant_v1", "dl2xName": "격-2_격벽_480x550_한영조합_A안_960x1100px.png", "dl1xName": "격-2_격벽_480x550_한영조합_A안_480x550px.png", "dlSvgName": "격-2_격벽_480x550_한영조합_A안_480x550mm.svg"}, {"id": "격-3_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "격-3", "cat": "격벽", "w": 380, "h": 470, "w2": 760, "h2": 940, "png2xUrl": "files/ha/png_2x/gyeok-3_380x470_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/gyeok-3_380x470_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/gyeok-3_380x470_HA.svg?v=hyb3_compliant_v1", "dl2xName": "격-3_격벽_380x470_한영조합_A안_760x940px.png", "dl1xName": "격-3_격벽_380x470_한영조합_A안_380x470px.png", "dlSvgName": "격-3_격벽_380x470_한영조합_A안_380x470mm.svg"}, {"id": "격-4_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "격-4", "cat": "격벽", "w": 400, "h": 570, "w2": 800, "h2": 1140, "png2xUrl": "files/ha/png_2x/gyeok-4_400x570_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/gyeok-4_400x570_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/gyeok-4_400x570_HA.svg?v=hyb3_compliant_v1", "dl2xName": "격-4_격벽_400x570_한영조합_A안_800x1140px.png", "dl1xName": "격-4_격벽_400x570_한영조합_A안_400x570px.png", "dlSvgName": "격-4_격벽_400x570_한영조합_A안_400x570mm.svg"}, {"id": "일-1_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "일-1", "cat": "일반", "w": 1030, "h": 600, "w2": 2060, "h2": 1200, "png2xUrl": "files/ha/png_2x/il-1_1030x600_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/il-1_1030x600_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/il-1_1030x600_HA.svg?v=hyb3_compliant_v1", "dl2xName": "일-1_일반_1030x600_한영조합_A안_2060x1200px.png", "dl1xName": "일-1_일반_1030x600_한영조합_A안_1030x600px.png", "dlSvgName": "일-1_일반_1030x600_한영조합_A안_1030x600mm.svg"}, {"id": "일-2_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "일-2", "cat": "일반", "w": 640, "h": 530, "w2": 1280, "h2": 1060, "png2xUrl": "files/ha/png_2x/il-2_640x530_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/il-2_640x530_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/il-2_640x530_HA.svg?v=hyb3_compliant_v1", "dl2xName": "일-2_일반_640x530_한영조합_A안_1280x1060px.png", "dl1xName": "일-2_일반_640x530_한영조합_A안_640x530px.png", "dlSvgName": "일-2_일반_640x530_한영조합_A안_640x530mm.svg"}, {"id": "저-1_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "저-1", "cat": "저상버스", "w": 540, "h": 750, "w2": 1080, "h2": 1500, "png2xUrl": "files/ha/png_2x/jeo-1_540x750_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/jeo-1_540x750_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/jeo-1_540x750_HA.svg?v=hyb3_compliant_v1", "dl2xName": "저-1_저상버스_540x750_한영조합_A안_1080x1500px.png", "dl1xName": "저-1_저상버스_540x750_한영조합_A안_540x750px.png", "dlSvgName": "저-1_저상버스_540x750_한영조합_A안_540x750mm.svg"}, {"id": "저-2_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "저-2", "cat": "저상버스", "w": 470, "h": 750, "w2": 940, "h2": 1500, "png2xUrl": "files/ha/png_2x/jeo-2_470x750_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/jeo-2_470x750_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/jeo-2_470x750_HA.svg?v=hyb3_compliant_v1", "dl2xName": "저-2_저상버스_470x750_한영조합_A안_940x1500px.png", "dl1xName": "저-2_저상버스_470x750_한영조합_A안_470x750px.png", "dlSvgName": "저-2_저상버스_470x750_한영조합_A안_470x750mm.svg"}, {"id": "저-3_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "저-3", "cat": "저상버스", "w": 370, "h": 750, "w2": 740, "h2": 1500, "png2xUrl": "files/ha/png_2x/jeo-3_370x750_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/jeo-3_370x750_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/jeo-3_370x750_HA.svg?v=hyb3_compliant_v1", "dl2xName": "저-3_저상버스_370x750_한영조합_A안_740x1500px.png", "dl1xName": "저-3_저상버스_370x750_한영조합_A안_370x750px.png", "dlSvgName": "저-3_저상버스_370x750_한영조합_A안_370x750mm.svg"}, {"id": "저-4_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "저-4", "cat": "저상버스", "w": 550, "h": 500, "w2": 1100, "h2": 1000, "png2xUrl": "files/ha/png_2x/jeo-4_550x500_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/jeo-4_550x500_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/jeo-4_550x500_HA.svg?v=hyb3_compliant_v1", "dl2xName": "저-4_저상버스_550x500_한영조합_A안_1100x1000px.png", "dl1xName": "저-4_저상버스_550x500_한영조합_A안_550x500px.png", "dlSvgName": "저-4_저상버스_550x500_한영조합_A안_550x500mm.svg"}, {"id": "저-5_HA", "concept": "HA", "conceptTitle": "한+영 시안 A", "conceptSubtitle": "국문 메인 + 영문 브랜드 병기 (심의 최안전형)", "isHybrid": true, "code": "저-5", "cat": "저상버스", "w": 480, "h": 450, "w2": 960, "h2": 900, "png2xUrl": "files/ha/png_2x/jeo-5_480x450_HA_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/ha/png_1x/jeo-5_480x450_HA_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/ha/svg/jeo-5_480x450_HA.svg?v=hyb3_compliant_v1", "dl2xName": "저-5_저상버스_480x450_한영조합_A안_960x900px.png", "dl1xName": "저-5_저상버스_480x450_한영조합_A안_480x450px.png", "dlSvgName": "저-5_저상버스_480x450_한영조합_A안_480x450mm.svg"}, {"id": "격-1_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "격-1", "cat": "격벽", "w": 520, "h": 440, "w2": 1040, "h2": 880, "png2xUrl": "files/hb/png_2x/gyeok-1_520x440_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/gyeok-1_520x440_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/gyeok-1_520x440_HB.svg?v=hyb3_compliant_v1", "dl2xName": "격-1_격벽_520x440_한영조합_B안_1040x880px.png", "dl1xName": "격-1_격벽_520x440_한영조합_B안_520x440px.png", "dlSvgName": "격-1_격벽_520x440_한영조합_B안_520x440mm.svg"}, {"id": "격-2_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "격-2", "cat": "격벽", "w": 480, "h": 550, "w2": 960, "h2": 1100, "png2xUrl": "files/hb/png_2x/gyeok-2_480x550_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/gyeok-2_480x550_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/gyeok-2_480x550_HB.svg?v=hyb3_compliant_v1", "dl2xName": "격-2_격벽_480x550_한영조합_B안_960x1100px.png", "dl1xName": "격-2_격벽_480x550_한영조합_B안_480x550px.png", "dlSvgName": "격-2_격벽_480x550_한영조합_B안_480x550mm.svg"}, {"id": "격-3_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "격-3", "cat": "격벽", "w": 380, "h": 470, "w2": 760, "h2": 940, "png2xUrl": "files/hb/png_2x/gyeok-3_380x470_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/gyeok-3_380x470_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/gyeok-3_380x470_HB.svg?v=hyb3_compliant_v1", "dl2xName": "격-3_격벽_380x470_한영조합_B안_760x940px.png", "dl1xName": "격-3_격벽_380x470_한영조합_B안_380x470px.png", "dlSvgName": "격-3_격벽_380x470_한영조합_B안_380x470mm.svg"}, {"id": "격-4_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "격-4", "cat": "격벽", "w": 400, "h": 570, "w2": 800, "h2": 1140, "png2xUrl": "files/hb/png_2x/gyeok-4_400x570_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/gyeok-4_400x570_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/gyeok-4_400x570_HB.svg?v=hyb3_compliant_v1", "dl2xName": "격-4_격벽_400x570_한영조합_B안_800x1140px.png", "dl1xName": "격-4_격벽_400x570_한영조합_B안_400x570px.png", "dlSvgName": "격-4_격벽_400x570_한영조합_B안_400x570mm.svg"}, {"id": "일-1_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "일-1", "cat": "일반", "w": 1030, "h": 600, "w2": 2060, "h2": 1200, "png2xUrl": "files/hb/png_2x/il-1_1030x600_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/il-1_1030x600_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/il-1_1030x600_HB.svg?v=hyb3_compliant_v1", "dl2xName": "일-1_일반_1030x600_한영조합_B안_2060x1200px.png", "dl1xName": "일-1_일반_1030x600_한영조합_B안_1030x600px.png", "dlSvgName": "일-1_일반_1030x600_한영조합_B안_1030x600mm.svg"}, {"id": "일-2_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "일-2", "cat": "일반", "w": 640, "h": 530, "w2": 1280, "h2": 1060, "png2xUrl": "files/hb/png_2x/il-2_640x530_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/il-2_640x530_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/il-2_640x530_HB.svg?v=hyb3_compliant_v1", "dl2xName": "일-2_일반_640x530_한영조합_B안_1280x1060px.png", "dl1xName": "일-2_일반_640x530_한영조합_B안_640x530px.png", "dlSvgName": "일-2_일반_640x530_한영조합_B안_640x530mm.svg"}, {"id": "저-1_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "저-1", "cat": "저상버스", "w": 540, "h": 750, "w2": 1080, "h2": 1500, "png2xUrl": "files/hb/png_2x/jeo-1_540x750_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/jeo-1_540x750_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/jeo-1_540x750_HB.svg?v=hyb3_compliant_v1", "dl2xName": "저-1_저상버스_540x750_한영조합_B안_1080x1500px.png", "dl1xName": "저-1_저상버스_540x750_한영조합_B안_540x750px.png", "dlSvgName": "저-1_저상버스_540x750_한영조합_B안_540x750mm.svg"}, {"id": "저-2_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "저-2", "cat": "저상버스", "w": 470, "h": 750, "w2": 940, "h2": 1500, "png2xUrl": "files/hb/png_2x/jeo-2_470x750_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/jeo-2_470x750_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/jeo-2_470x750_HB.svg?v=hyb3_compliant_v1", "dl2xName": "저-2_저상버스_470x750_한영조합_B안_940x1500px.png", "dl1xName": "저-2_저상버스_470x750_한영조합_B안_470x750px.png", "dlSvgName": "저-2_저상버스_470x750_한영조합_B안_470x750mm.svg"}, {"id": "저-3_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "저-3", "cat": "저상버스", "w": 370, "h": 750, "w2": 740, "h2": 1500, "png2xUrl": "files/hb/png_2x/jeo-3_370x750_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/jeo-3_370x750_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/jeo-3_370x750_HB.svg?v=hyb3_compliant_v1", "dl2xName": "저-3_저상버스_370x750_한영조합_B안_740x1500px.png", "dl1xName": "저-3_저상버스_370x750_한영조합_B안_370x750px.png", "dlSvgName": "저-3_저상버스_370x750_한영조합_B안_370x750mm.svg"}, {"id": "저-4_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "저-4", "cat": "저상버스", "w": 550, "h": 500, "w2": 1100, "h2": 1000, "png2xUrl": "files/hb/png_2x/jeo-4_550x500_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/jeo-4_550x500_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/jeo-4_550x500_HB.svg?v=hyb3_compliant_v1", "dl2xName": "저-4_저상버스_550x500_한영조합_B안_1100x1000px.png", "dl1xName": "저-4_저상버스_550x500_한영조합_B안_550x500px.png", "dlSvgName": "저-4_저상버스_550x500_한영조합_B안_550x500mm.svg"}, {"id": "저-5_HB", "concept": "HB", "conceptTitle": "한+영 시안 B", "conceptSubtitle": "영문 병원명 + 영문 약도 · 본문 한글형 (피드백 원안)", "isHybrid": true, "code": "저-5", "cat": "저상버스", "w": 480, "h": 450, "w2": 960, "h2": 900, "png2xUrl": "files/hb/png_2x/jeo-5_480x450_HB_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hb/png_1x/jeo-5_480x450_HB_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hb/svg/jeo-5_480x450_HB.svg?v=hyb3_compliant_v1", "dl2xName": "저-5_저상버스_480x450_한영조합_B안_960x900px.png", "dl1xName": "저-5_저상버스_480x450_한영조합_B안_480x450px.png", "dlSvgName": "저-5_저상버스_480x450_한영조합_B안_480x450mm.svg"}, {"id": "격-1_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "격-1", "cat": "격벽", "w": 520, "h": 440, "w2": 1040, "h2": 880, "png2xUrl": "files/hc/png_2x/gyeok-1_520x440_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/gyeok-1_520x440_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/gyeok-1_520x440_HC.svg?v=hyb3_compliant_v1", "dl2xName": "격-1_격벽_520x440_한영조합_C안_1040x880px.png", "dl1xName": "격-1_격벽_520x440_한영조합_C안_520x440px.png", "dlSvgName": "격-1_격벽_520x440_한영조합_C안_520x440mm.svg"}, {"id": "격-2_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "격-2", "cat": "격벽", "w": 480, "h": 550, "w2": 960, "h2": 1100, "png2xUrl": "files/hc/png_2x/gyeok-2_480x550_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/gyeok-2_480x550_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/gyeok-2_480x550_HC.svg?v=hyb3_compliant_v1", "dl2xName": "격-2_격벽_480x550_한영조합_C안_960x1100px.png", "dl1xName": "격-2_격벽_480x550_한영조합_C안_480x550px.png", "dlSvgName": "격-2_격벽_480x550_한영조합_C안_480x550mm.svg"}, {"id": "격-3_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "격-3", "cat": "격벽", "w": 380, "h": 470, "w2": 760, "h2": 940, "png2xUrl": "files/hc/png_2x/gyeok-3_380x470_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/gyeok-3_380x470_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/gyeok-3_380x470_HC.svg?v=hyb3_compliant_v1", "dl2xName": "격-3_격벽_380x470_한영조합_C안_760x940px.png", "dl1xName": "격-3_격벽_380x470_한영조합_C안_380x470px.png", "dlSvgName": "격-3_격벽_380x470_한영조합_C안_380x470mm.svg"}, {"id": "격-4_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "격-4", "cat": "격벽", "w": 400, "h": 570, "w2": 800, "h2": 1140, "png2xUrl": "files/hc/png_2x/gyeok-4_400x570_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/gyeok-4_400x570_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/gyeok-4_400x570_HC.svg?v=hyb3_compliant_v1", "dl2xName": "격-4_격벽_400x570_한영조합_C안_800x1140px.png", "dl1xName": "격-4_격벽_400x570_한영조합_C안_400x570px.png", "dlSvgName": "격-4_격벽_400x570_한영조합_C안_400x570mm.svg"}, {"id": "일-1_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "일-1", "cat": "일반", "w": 1030, "h": 600, "w2": 2060, "h2": 1200, "png2xUrl": "files/hc/png_2x/il-1_1030x600_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/il-1_1030x600_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/il-1_1030x600_HC.svg?v=hyb3_compliant_v1", "dl2xName": "일-1_일반_1030x600_한영조합_C안_2060x1200px.png", "dl1xName": "일-1_일반_1030x600_한영조합_C안_1030x600px.png", "dlSvgName": "일-1_일반_1030x600_한영조합_C안_1030x600mm.svg"}, {"id": "일-2_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "일-2", "cat": "일반", "w": 640, "h": 530, "w2": 1280, "h2": 1060, "png2xUrl": "files/hc/png_2x/il-2_640x530_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/il-2_640x530_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/il-2_640x530_HC.svg?v=hyb3_compliant_v1", "dl2xName": "일-2_일반_640x530_한영조합_C안_1280x1060px.png", "dl1xName": "일-2_일반_640x530_한영조합_C안_640x530px.png", "dlSvgName": "일-2_일반_640x530_한영조합_C안_640x530mm.svg"}, {"id": "저-1_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "저-1", "cat": "저상버스", "w": 540, "h": 750, "w2": 1080, "h2": 1500, "png2xUrl": "files/hc/png_2x/jeo-1_540x750_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/jeo-1_540x750_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/jeo-1_540x750_HC.svg?v=hyb3_compliant_v1", "dl2xName": "저-1_저상버스_540x750_한영조합_C안_1080x1500px.png", "dl1xName": "저-1_저상버스_540x750_한영조합_C안_540x750px.png", "dlSvgName": "저-1_저상버스_540x750_한영조합_C안_540x750mm.svg"}, {"id": "저-2_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "저-2", "cat": "저상버스", "w": 470, "h": 750, "w2": 940, "h2": 1500, "png2xUrl": "files/hc/png_2x/jeo-2_470x750_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/jeo-2_470x750_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/jeo-2_470x750_HC.svg?v=hyb3_compliant_v1", "dl2xName": "저-2_저상버스_470x750_한영조합_C안_940x1500px.png", "dl1xName": "저-2_저상버스_470x750_한영조합_C안_470x750px.png", "dlSvgName": "저-2_저상버스_470x750_한영조합_C안_470x750mm.svg"}, {"id": "저-3_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "저-3", "cat": "저상버스", "w": 370, "h": 750, "w2": 740, "h2": 1500, "png2xUrl": "files/hc/png_2x/jeo-3_370x750_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/jeo-3_370x750_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/jeo-3_370x750_HC.svg?v=hyb3_compliant_v1", "dl2xName": "저-3_저상버스_370x750_한영조합_C안_740x1500px.png", "dl1xName": "저-3_저상버스_370x750_한영조합_C안_370x750px.png", "dlSvgName": "저-3_저상버스_370x750_한영조합_C안_370x750mm.svg"}, {"id": "저-4_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "저-4", "cat": "저상버스", "w": 550, "h": 500, "w2": 1100, "h2": 1000, "png2xUrl": "files/hc/png_2x/jeo-4_550x500_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/jeo-4_550x500_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/jeo-4_550x500_HC.svg?v=hyb3_compliant_v1", "dl2xName": "저-4_저상버스_550x500_한영조합_C안_1100x1000px.png", "dl1xName": "저-4_저상버스_550x500_한영조합_C안_550x500px.png", "dlSvgName": "저-4_저상버스_550x500_한영조합_C안_550x500mm.svg"}, {"id": "저-5_HC", "concept": "HC", "conceptTitle": "한+영 시안 C", "conceptSubtitle": "영문 에디토리얼 워드마크 + 라이트 아웃라인 배지형", "isHybrid": true, "code": "저-5", "cat": "저상버스", "w": 480, "h": 450, "w2": 960, "h2": 900, "png2xUrl": "files/hc/png_2x/jeo-5_480x450_HC_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/hc/png_1x/jeo-5_480x450_HC_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/hc/svg/jeo-5_480x450_HC.svg?v=hyb3_compliant_v1", "dl2xName": "저-5_저상버스_480x450_한영조합_C안_960x900px.png", "dl1xName": "저-5_저상버스_480x450_한영조합_C안_480x450px.png", "dlSvgName": "저-5_저상버스_480x450_한영조합_C안_480x450mm.svg"}, {"id": "격-1_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "격-1", "cat": "격벽", "w": 520, "h": 440, "w2": 1040, "h2": 880, "png2xUrl": "files/kr/png_2x/gyeok-1_520x440_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/gyeok-1_520x440_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/gyeok-1_520x440_KR.svg?v=hyb3_compliant_v1", "dl2xName": "격-1_격벽_520x440_최종1안_KR_1040x880px.png", "dl1xName": "격-1_격벽_520x440_최종1안_KR_520x440px.png", "dlSvgName": "격-1_격벽_520x440_최종1안_KR_520x440mm.svg"}, {"id": "격-2_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "격-2", "cat": "격벽", "w": 480, "h": 550, "w2": 960, "h2": 1100, "png2xUrl": "files/kr/png_2x/gyeok-2_480x550_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/gyeok-2_480x550_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/gyeok-2_480x550_KR.svg?v=hyb3_compliant_v1", "dl2xName": "격-2_격벽_480x550_최종1안_KR_960x1100px.png", "dl1xName": "격-2_격벽_480x550_최종1안_KR_480x550px.png", "dlSvgName": "격-2_격벽_480x550_최종1안_KR_480x550mm.svg"}, {"id": "격-3_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "격-3", "cat": "격벽", "w": 380, "h": 470, "w2": 760, "h2": 940, "png2xUrl": "files/kr/png_2x/gyeok-3_380x470_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/gyeok-3_380x470_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/gyeok-3_380x470_KR.svg?v=hyb3_compliant_v1", "dl2xName": "격-3_격벽_380x470_최종1안_KR_760x940px.png", "dl1xName": "격-3_격벽_380x470_최종1안_KR_380x470px.png", "dlSvgName": "격-3_격벽_380x470_최종1안_KR_380x470mm.svg"}, {"id": "격-4_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "격-4", "cat": "격벽", "w": 400, "h": 570, "w2": 800, "h2": 1140, "png2xUrl": "files/kr/png_2x/gyeok-4_400x570_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/gyeok-4_400x570_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/gyeok-4_400x570_KR.svg?v=hyb3_compliant_v1", "dl2xName": "격-4_격벽_400x570_최종1안_KR_800x1140px.png", "dl1xName": "격-4_격벽_400x570_최종1안_KR_400x570px.png", "dlSvgName": "격-4_격벽_400x570_최종1안_KR_400x570mm.svg"}, {"id": "일-1_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "일-1", "cat": "일반", "w": 1030, "h": 600, "w2": 2060, "h2": 1200, "png2xUrl": "files/kr/png_2x/il-1_1030x600_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/il-1_1030x600_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/il-1_1030x600_KR.svg?v=hyb3_compliant_v1", "dl2xName": "일-1_일반_1030x600_최종1안_KR_2060x1200px.png", "dl1xName": "일-1_일반_1030x600_최종1안_KR_1030x600px.png", "dlSvgName": "일-1_일반_1030x600_최종1안_KR_1030x600mm.svg"}, {"id": "일-2_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "일-2", "cat": "일반", "w": 640, "h": 530, "w2": 1280, "h2": 1060, "png2xUrl": "files/kr/png_2x/il-2_640x530_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/il-2_640x530_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/il-2_640x530_KR.svg?v=hyb3_compliant_v1", "dl2xName": "일-2_일반_640x530_최종1안_KR_1280x1060px.png", "dl1xName": "일-2_일반_640x530_최종1안_KR_640x530px.png", "dlSvgName": "일-2_일반_640x530_최종1안_KR_640x530mm.svg"}, {"id": "저-1_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "저-1", "cat": "저상버스", "w": 540, "h": 750, "w2": 1080, "h2": 1500, "png2xUrl": "files/kr/png_2x/jeo-1_540x750_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/jeo-1_540x750_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/jeo-1_540x750_KR.svg?v=hyb3_compliant_v1", "dl2xName": "저-1_저상버스_540x750_최종1안_KR_1080x1500px.png", "dl1xName": "저-1_저상버스_540x750_최종1안_KR_540x750px.png", "dlSvgName": "저-1_저상버스_540x750_최종1안_KR_540x750mm.svg"}, {"id": "저-2_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "저-2", "cat": "저상버스", "w": 470, "h": 750, "w2": 940, "h2": 1500, "png2xUrl": "files/kr/png_2x/jeo-2_470x750_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/jeo-2_470x750_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/jeo-2_470x750_KR.svg?v=hyb3_compliant_v1", "dl2xName": "저-2_저상버스_470x750_최종1안_KR_940x1500px.png", "dl1xName": "저-2_저상버스_470x750_최종1안_KR_470x750px.png", "dlSvgName": "저-2_저상버스_470x750_최종1안_KR_470x750mm.svg"}, {"id": "저-3_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "저-3", "cat": "저상버스", "w": 370, "h": 750, "w2": 740, "h2": 1500, "png2xUrl": "files/kr/png_2x/jeo-3_370x750_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/jeo-3_370x750_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/jeo-3_370x750_KR.svg?v=hyb3_compliant_v1", "dl2xName": "저-3_저상버스_370x750_최종1안_KR_740x1500px.png", "dl1xName": "저-3_저상버스_370x750_최종1안_KR_370x750px.png", "dlSvgName": "저-3_저상버스_370x750_최종1안_KR_370x750mm.svg"}, {"id": "저-4_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "저-4", "cat": "저상버스", "w": 550, "h": 500, "w2": 1100, "h2": 1000, "png2xUrl": "files/kr/png_2x/jeo-4_550x500_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/jeo-4_550x500_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/jeo-4_550x500_KR.svg?v=hyb3_compliant_v1", "dl2xName": "저-4_저상버스_550x500_최종1안_KR_1100x1000px.png", "dl1xName": "저-4_저상버스_550x500_최종1안_KR_550x500px.png", "dlSvgName": "저-4_저상버스_550x500_최종1안_KR_550x500mm.svg"}, {"id": "저-5_KR", "concept": "KR", "conceptTitle": "국문 전용 기본안", "conceptSubtitle": "100% 한국어 최종 1안 (기준안)", "isHybrid": false, "code": "저-5", "cat": "저상버스", "w": 480, "h": 450, "w2": 960, "h2": 900, "png2xUrl": "files/kr/png_2x/jeo-5_480x450_KR_2x.png?v=hyb3_compliant_v1", "png1xUrl": "files/kr/png_1x/jeo-5_480x450_KR_1x.png?v=hyb3_compliant_v1", "svgUrl": "files/kr/svg/jeo-5_480x450_KR.svg?v=hyb3_compliant_v1", "dl2xName": "저-5_저상버스_480x450_최종1안_KR_960x900px.png", "dl1xName": "저-5_저상버스_480x450_최종1안_KR_480x450px.png", "dlSvgName": "저-5_저상버스_480x450_최종1안_KR_480x450mm.svg"}];
+
+const LS_CONCEPTS = "bb_bus_hyb3_concepts_v1";
+const LS_ITEMS    = "bb_bus_hyb3_items_v1";
+let selectedConcepts = new Set(JSON.parse(localStorage.getItem(LS_CONCEPTS) || "[]"));
+let selectedItems    = new Set(JSON.parse(localStorage.getItem(LS_ITEMS)    || "[]"));
+let activeTab = "HYB_ALL";
 let activeCat = "ALL";
 
 function saveState() {
-  localStorage.setItem(LS_KEY, JSON.stringify([...checkedSet]));
-  document.getElementById("selCountPill").textContent = `체크한 시안 ${checkedSet.size}개`;
+  localStorage.setItem(LS_CONCEPTS, JSON.stringify([...selectedConcepts]));
+  localStorage.setItem(LS_ITEMS, JSON.stringify([...selectedItems]));
+  const names = [...selectedConcepts].map((k) => CONCEPTS.find((c) => c.key === k)?.title || k);
+  document.getElementById("selCountPill").textContent = names.length
+    ? `선택: ${names.join(", ")} | 개별 ${selectedItems.size}개`
+    : `선택 시안 0 | 개별 규격 ${selectedItems.size}개`;
 }
 
 function showToast(msg) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(window._t);
-  window._t = setTimeout(() => el.classList.remove("show"), 2600);
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
 const CRC_TABLE = (() => {
@@ -382,15 +379,10 @@ const CRC_TABLE = (() => {
   }
   return t;
 })();
-function crc32(bytes) {
-  let c = 0xFFFFFFFF;
-  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
-  return (c ^ 0xFFFFFFFF) >>> 0;
-}
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_TABLE[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
 function buildZipBlob(entries) {
-  const enc = new TextEncoder();
-  const locals = [], centrals = [];
-  let offset = 0;
+  const enc = new TextEncoder(), locals = [], centrals = [];
+  let off = 0;
   for (const { name, data } of entries) {
     const nb = enc.encode(name), crc = crc32(data), sz = data.length;
     const lh = new ArrayBuffer(30), lv = new DataView(lh);
@@ -399,19 +391,19 @@ function buildZipBlob(entries) {
     locals.push(new Uint8Array(lh), nb, data);
     const ch = new ArrayBuffer(46), cv = new DataView(ch);
     cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
-    cv.setUint32(16, crc, true); cv.setUint32(20, sz, true); cv.setUint32(24, sz, true); cv.setUint16(28, nb.length, true); cv.setUint32(42, offset, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, sz, true); cv.setUint32(24, sz, true); cv.setUint16(28, nb.length, true); cv.setUint32(42, off, true);
     centrals.push(new Uint8Array(ch), nb);
-    offset += 30 + nb.length + sz;
+    off += 30 + nb.length + sz;
   }
-  const cdSize = centrals.reduce((a, b) => a + b.length, 0);
+  const cdSz = centrals.reduce((a, b) => a + b.length, 0);
   const eocd = new ArrayBuffer(22), ev = new DataView(eocd);
   ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
-  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  ev.setUint32(12, cdSz, true); ev.setUint32(16, off, true);
   return new Blob([...locals, ...centrals, new Uint8Array(eocd)], { type: "application/zip" });
 }
 
 async function downloadZip(list, zipName, mode = "2x") {
-  if (!list.length) { showToast("다운로드할 시안을 먼저 체크해 주세요."); return; }
+  if (!list.length) { showToast("다운로드할 시안을 먼저 선택해 주세요."); return; }
   const st = document.getElementById("zipStatus");
   st.textContent = `원본 무손실 ZIP 생성 중... (0/${list.length})`;
   const entries = [];
@@ -421,14 +413,12 @@ async function downloadZip(list, zipName, mode = "2x") {
     const fname = mode === "1x" ? it.dl1xName : it.dl2xName;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    entries.push({ name: `${it.lang}/${fname}`, data: new Uint8Array(await res.arrayBuffer()) });
+    entries.push({ name: `${it.conceptTitle.replace(/\s+/g, "_")}/${fname}`, data: new Uint8Array(await res.arrayBuffer()) });
     st.textContent = `원본 무손실 ZIP 생성 중... (${i + 1}/${list.length})`;
   }
-  const blob = buildZipBlob(entries);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = zipName;
-  a.click();
+  a.href = URL.createObjectURL(buildZipBlob(entries));
+  a.download = zipName; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   st.textContent = "";
   showToast(`${zipName} 저장 완료 (${entries.length}개 원본 파일)`);
@@ -443,78 +433,151 @@ function openModal(src, title, dlName) {
 }
 document.getElementById("modalClose").onclick = () => document.getElementById("imgModal").classList.remove("open");
 document.getElementById("imgModal").onclick = (e) => { if (e.target.id === "imgModal") e.target.classList.remove("open"); };
-document.querySelectorAll(".map-thumb").forEach((el) => {
-  el.onclick = () => openModal(el.dataset.zoom, el.dataset.title, el.dataset.dl);
-});
 
-function renderTabs() {
-  const lWrap = document.getElementById("langTabs");
-  lWrap.innerHTML = [["KR", "한국어 (11)"], ["EN", "영문 (11)"], ["ALL", "한·영 전체 (22)"]]
-    .map(([v, l]) => `<button type="button" class="tab-btn ${activeLang === v ? "active" : ""}" data-lg="${v}">${l}</button>`).join("");
-  lWrap.querySelectorAll("button").forEach((b) => { b.onclick = () => { activeLang = b.dataset.lg; renderTabs(); renderGrid(); }; });
-
-  const cWrap = document.getElementById("catTabs");
-  cWrap.innerHTML = [["ALL", "전체 규격"], ["격벽", "격벽 (4)"], ["일반", "일반 (2)"], ["저상버스", "저상버스 (5)"]]
-    .map(([v, l]) => `<button type="button" class="tab-btn ${activeCat === v ? "active" : ""}" data-cat="${v}">${l}</button>`).join("");
-  cWrap.querySelectorAll("button").forEach((b) => { b.onclick = () => { activeCat = b.dataset.cat; renderTabs(); renderGrid(); }; });
-}
-
-function renderGrid() {
-  const g = document.getElementById("cardsGrid");
-  g.innerHTML = "";
-  const list = ITEMS.filter((it) => (activeLang === "ALL" || it.lang === activeLang) && (activeCat === "ALL" || it.cat === activeCat));
-  for (const it of list) {
-    const isChecked = checkedSet.has(it.id);
+function renderConceptCards() {
+  const grid = document.getElementById("conceptSelectorGrid");
+  grid.innerHTML = "";
+  for (const cp of CONCEPTS.filter((c) => c.isHybrid)) {
+    const checked = selectedConcepts.has(cp.key);
     const card = document.createElement("article");
-    card.className = "ad-card" + (isChecked ? " checked" : "");
+    card.className = "style-card" + (checked ? " selected" : "");
     card.innerHTML = `
-      <div class="ad-card-top">
-        <label class="ad-check">
-          <input type="checkbox" data-id="${it.id}" ${isChecked ? "checked" : ""} />
-          <span>${it.code} · ${it.cat} (${it.w} × ${it.h} mm)</span>
+      <div class="style-card-head">
+        <label class="style-check-label">
+          <input type="checkbox" data-concept="${cp.key}" ${checked ? "checked" : ""} />
+          <span>${cp.title} 선택</span>
         </label>
-        <span class="lang-tag">${it.lang}</span>
+        <span class="style-badge">11규격 원본</span>
       </div>
-      <div class="preview-box" data-zoom="${it.png2xUrl}" data-title="${it.code} (${it.w}×${it.h}mm) | 최종 1안 ${it.lang}" data-dl="${it.dl2xName}">
-        <img src="${it.png2xUrl}" alt="${it.dl2xName}" loading="lazy" />
+      <div class="style-thumb" data-zoom="${cp.heroUrl}" data-title="${cp.title} (${cp.subtitle}) | 일-1 1030×600mm" data-dl="일-1_일반_1030x600_${cp.key}_2060x1200px.png">
+        <img src="${cp.heroUrl}" alt="${cp.title} 대표 시안" loading="eager" />
       </div>
-      <div class="ad-foot">
-        <div class="dim-line">원본 유지: ${it.w2}×${it.h2} px (2x) | ${it.w}×${it.h} px (1x)</div>
-        <div class="dl-row">
-          <a class="btn primary" href="${it.png2xUrl}" download="${it.dl2xName}">2x 원본 PNG</a>
-          <a class="btn" href="${it.png1xUrl}" download="${it.dl1xName}">1:1 PNG</a>
-          <a class="btn" href="${it.svgUrl}" download="${it.dlSvgName}">실측 SVG</a>
+      <div class="style-body">
+        <h3 class="style-subtitle">${cp.subtitle}</h3>
+        <p class="style-desc">${cp.desc}</p>
+        <div class="btn-row">
+          <button type="button" class="primary" data-zip-cp="${cp.key}" data-mode="2x">2x 원본 11종 ZIP</button>
+          <button type="button" data-zip-cp="${cp.key}" data-mode="1x">1:1 정사이즈 ZIP</button>
+          <a class="btn" href="${cp.sheetUrl}" target="_blank">11종 시트</a>
         </div>
       </div>
     `;
-    g.appendChild(card);
+    grid.appendChild(card);
   }
-  g.querySelectorAll('input[data-id]').forEach((cb) => {
+  grid.querySelectorAll('input[data-concept]').forEach((cb) => {
     cb.onchange = () => {
-      if (cb.checked) checkedSet.add(cb.dataset.id); else checkedSet.delete(cb.dataset.id);
+      const k = cb.dataset.concept;
+      if (cb.checked) selectedConcepts.add(k); else selectedConcepts.delete(k);
+      saveState(); renderConceptCards();
+    };
+  });
+  grid.querySelectorAll(".style-thumb").forEach((el) => {
+    el.onclick = () => openModal(el.dataset.zoom, el.dataset.title, el.dataset.dl);
+  });
+  grid.querySelectorAll("button[data-zip-cp]").forEach((btn) => {
+    btn.onclick = () => {
+      const k = btn.dataset.zipCp, mode = btn.dataset.mode;
+      const cp = CONCEPTS.find((c) => c.key === k);
+      downloadZip(ITEMS.filter((x) => x.concept === k), `뷰티블라썸_버스광고_${cp.title.replace(/\s+/g, "_")}_11종_${mode}.zip`, mode);
+    };
+  });
+}
+
+function renderTabs() {
+  const tWrap = document.getElementById("conceptTabs");
+  tWrap.innerHTML = [
+    ["HYB_ALL", "한+영 3시안 나란히 비교"],
+    ["HA", "시안 A만 보기"],
+    ["HB", "시안 B만 보기"],
+    ["HC", "시안 C만 보기"],
+    ["KR", "국문 전용 기본안 (11)"],
+  ].map(([v, l]) => `<button type="button" class="tab-btn ${activeTab === v ? "active" : ""}" data-tab="${v}">${l}</button>`).join("");
+  tWrap.querySelectorAll("button").forEach((b) => { b.onclick = () => { activeTab = b.dataset.tab; renderTabs(); renderComparison(); }; });
+
+  const cWrap = document.getElementById("catTabs");
+  cWrap.innerHTML = [["ALL", "전체 11규격"], ["격벽", "격벽 (4)"], ["일반", "일반 (2)"], ["저상버스", "저상버스 (5)"]]
+    .map(([v, l]) => `<button type="button" class="tab-btn ${activeCat === v ? "active" : ""}" data-cat="${v}">${l}</button>`).join("");
+  cWrap.querySelectorAll("button").forEach((b) => { b.onclick = () => { activeCat = b.dataset.cat; renderTabs(); renderComparison(); }; });
+}
+
+function renderComparison() {
+  const root = document.getElementById("comparisonRoot");
+  root.innerHTML = "";
+  const sizesToShow = SIZES.filter((s) => activeCat === "ALL" || s.cat === activeCat);
+  const keys = activeTab === "HYB_ALL" ? ["HA", "HB", "HC"] : [activeTab];
+
+  for (const sz of sizesToShow) {
+    const rowItems = keys.map((k) => ITEMS.find((it) => it.code === sz.code && it.concept === k)).filter(Boolean);
+    if (!rowItems.length) continue;
+    const sec = document.createElement("section");
+    sec.className = "size-block";
+    sec.innerHTML = `
+      <div class="size-head">
+        <h2>${sz.code} · ${sz.cat} (${sz.w} × ${sz.h} mm)</h2>
+        <span class="size-meta">2x 원본 ${sz.w * 2}×${sz.h * 2} px (50.8 DPI) | 1:1 정사이즈 ${sz.w}×${sz.h} px (25.4 DPI)</span>
+      </div>
+      <div class="cards-grid"></div>
+    `;
+    const g = sec.querySelector(".cards-grid");
+    for (const it of rowItems) {
+      const isChecked = selectedItems.has(it.id);
+      const card = document.createElement("div");
+      card.className = "ad-card" + (isChecked ? " checked" : "");
+      card.innerHTML = `
+        <div class="ad-card-top">
+          <label class="ad-check">
+            <input type="checkbox" data-item="${it.id}" ${isChecked ? "checked" : ""} />
+            <span>${it.conceptTitle}</span>
+          </label>
+          <span class="style-badge">${it.code}</span>
+        </div>
+        <div class="preview-box" data-zoom="${it.png2xUrl}" data-title="${it.code} (${it.w}×${it.h}mm) | ${it.conceptTitle}" data-dl="${it.dl2xName}">
+          <img src="${it.png2xUrl}" alt="${it.dl2xName}" loading="lazy" />
+        </div>
+        <div class="ad-foot">
+          <div class="dim-line">${it.conceptSubtitle}</div>
+          <div class="dl-row">
+            <a class="btn primary" href="${it.png2xUrl}" download="${it.dl2xName}">2x 원본 PNG</a>
+            <a class="btn" href="${it.png1xUrl}" download="${it.dl1xName}">1:1 PNG</a>
+            <a class="btn" href="${it.svgUrl}" download="${it.dlSvgName}">실측 SVG</a>
+          </div>
+        </div>
+      `;
+      g.appendChild(card);
+    }
+    root.appendChild(sec);
+  }
+
+  root.querySelectorAll('input[data-item]').forEach((cb) => {
+    cb.onchange = () => {
+      if (cb.checked) selectedItems.add(cb.dataset.item); else selectedItems.delete(cb.dataset.item);
       cb.closest(".ad-card").classList.toggle("checked", cb.checked);
       saveState();
     };
   });
-  g.querySelectorAll(".preview-box").forEach((el) => {
+  root.querySelectorAll(".preview-box").forEach((el) => {
     el.onclick = () => openModal(el.dataset.zoom, el.dataset.title, el.dataset.dl);
   });
 }
 
-document.getElementById("dlKr2x").onclick = () => downloadZip(ITEMS.filter((x) => x.lang === "KR"), "뷰티블라썸_버스광고_최종1안_한국어11종_2x.zip", "2x");
-document.getElementById("dlEn2x").onclick = () => downloadZip(ITEMS.filter((x) => x.lang === "EN"), "뷰티블라썸_버스광고_최종1안_영문11종_2x.zip", "2x");
-document.getElementById("dlAll2x").onclick = () => downloadZip(ITEMS, "뷰티블라썸_버스광고_최종1안_한영22종_2x.zip", "2x");
-document.getElementById("dlAll1x").onclick = () => downloadZip(ITEMS, "뷰티블라썸_버스광고_최종1안_한영22종_1x.zip", "1x");
-document.getElementById("dlSelZipBtn").onclick = () => downloadZip(ITEMS.filter((x) => checkedSet.has(x.id)), "뷰티블라썸_버스광고_최종1안_체크시안_2x.zip", "2x");
-document.getElementById("clearSelBtn").onclick = () => { checkedSet.clear(); saveState(); renderGrid(); showToast("체크를 초기화했습니다."); };
+document.getElementById("dlKrBase2x").onclick = () => downloadZip(ITEMS.filter((x) => x.concept === "KR"), "뷰티블라썸_버스광고_국문전용_11종_2x.zip", "2x");
 document.getElementById("copySelBtn").onclick = async () => {
-  const lines = ITEMS.filter((x) => checkedSet.has(x.id)).map((it) => `- ${it.code} (${it.w}x${it.h}mm) ${it.lang}`);
-  const txt = lines.length ? `[뷰티블라썸의원 버스내부 광고 최종 1안 체크 목록]\n${lines.join("\n")}` : "체크된 시안이 없습니다.";
-  try { await navigator.clipboard.writeText(txt); showToast("체크 목록을 클립보드에 복사했습니다."); } catch { prompt("복사해 주세요:", txt); }
+  const cLines = [...selectedConcepts].map((k) => { const c = CONCEPTS.find((x) => x.key === k); return `- [대표 시안 선택] ${c.title} (${c.subtitle})`; });
+  const iLines = [...selectedItems].map((id) => { const it = ITEMS.find((x) => x.id === id); return it ? `- [개별 규격] ${it.code} (${it.w}x${it.h}mm) ${it.conceptTitle}` : `- ${id}`; });
+  const txt = [...cLines, ...iLines].join("\n") || "선택된 항목이 없습니다.";
+  try { await navigator.clipboard.writeText(`[뷰티블라썸의원 버스내부 광고 한+영 조합 선택 결과]\n${txt}`); showToast("선택 결과를 클립보드에 복사했습니다."); } catch { prompt("복사해 주세요:", txt); }
 };
+document.getElementById("dlSelZipBtn").onclick = () => {
+  const m = new Map();
+  for (const ck of selectedConcepts) for (const it of ITEMS) if (it.concept === ck) m.set(it.id, it);
+  for (const id of selectedItems) { const it = ITEMS.find((x) => x.id === id); if (it) m.set(it.id, it); }
+  downloadZip([...m.values()], "뷰티블라썸_버스광고_선택시안_원본2x.zip", "2x");
+};
+document.getElementById("clearSelBtn").onclick = () => { selectedConcepts.clear(); selectedItems.clear(); saveState(); renderConceptCards(); renderComparison(); showToast("선택 항목을 초기화했습니다."); };
 
 renderTabs();
-renderGrid();
+renderConceptCards();
+renderComparison();
 saveState();
 </script>
 </body>
